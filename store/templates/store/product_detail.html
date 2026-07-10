@@ -1,0 +1,38 @@
+{% extends "store/base.html" %}
+
+{% block title %}{{ product.name }} &mdash; Fieldstock{% endblock %}
+
+{% block content %}
+    <div class="detail-layout">
+        <div class="detail-image">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <span class="thumb-placeholder large">{{ product.name|slice:":1" }}</span>
+            {% endif %}
+        </div>
+
+        <div class="detail-info">
+            {% if product.category %}<span class="product-category">{{ product.category.name }}</span>{% endif %}
+            <h1>{{ product.name }}</h1>
+            <span class="price-tag large">${{ product.price }}</span>
+
+            <p class="description">{{ product.description|linebreaks }}</p>
+
+            {% if product.in_stock %}
+                <span class="stock-note in-stock">{{ product.stock }} in stock</span>
+                <form action="{% url 'store:cart_add' product.id %}" method="post" class="add-to-cart-form">
+                    {% csrf_token %}
+                    {{ cart_product_form.override_quantity }}
+                    <label for="id_quantity">Quantity</label>
+                    {{ cart_product_form.quantity }}
+                    <button type="submit" class="btn-primary">Add to cart</button>
+                </form>
+            {% else %}
+                <span class="stock-note out">Out of stock</span>
+            {% endif %}
+
+            <a href="{% url 'store:product_list' %}" class="back-link">&larr; Back to all goods</a>
+        </div>
+    </div>
+{% endblock %}

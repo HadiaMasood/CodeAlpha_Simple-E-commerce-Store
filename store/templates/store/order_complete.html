@@ -1,0 +1,31 @@
+{% extends "store/base.html" %}
+
+{% block title %}Order confirmed &mdash; Fieldstock{% endblock %}
+
+{% block content %}
+    <div class="confirm-panel">
+        <span class="confirm-mark">&#10003;</span>
+        <h1>Order #{{ order.id }} confirmed</h1>
+        <p>We're getting it ready. A confirmation has been noted on your account, {{ order.full_name }}.</p>
+
+        <table class="cart-table">
+            <tbody>
+                {% for item in order.items.all %}
+                    <tr>
+                        <td>{{ item.quantity }} &times; {{ item.product.name }}</td>
+                        <td class="mono">${{ item.line_cost }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <span>Total</span>
+            <span class="mono total-amount">${{ order.total_cost }}</span>
+        </div>
+
+        <p class="ship-to">Shipping to: {{ order.address }}, {{ order.city }} {{ order.postal_code }}</p>
+
+        <a href="{% url 'store:product_list' %}" class="back-link">Continue shopping &rarr;</a>
+    </div>
+{% endblock %}

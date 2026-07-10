@@ -1,0 +1,27 @@
+{% extends "store/base.html" %}
+
+{% block title %}Your orders &mdash; Fieldstock{% endblock %}
+
+{% block content %}
+    <h1>Your orders</h1>
+
+    {% if orders %}
+        <div class="order-list">
+            {% for order in orders %}
+                <div class="order-row">
+                    <div>
+                        <span class="order-id">Order #{{ order.id }}</span>
+                        <span class="order-date">{{ order.created_at|date:"M j, Y" }}</span>
+                    </div>
+                    <span class="status-pill status-{{ order.status }}">{{ order.get_status_display }}</span>
+                    <span class="mono">${{ order.total_cost }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p>You haven't placed any orders yet.</p>
+            <a href="{% url 'store:product_list' %}" class="back-link">Browse the shelves &rarr;</a>
+        </div>
+    {% endif %}
+{% endblock %}

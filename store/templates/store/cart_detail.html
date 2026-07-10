@@ -1,0 +1,51 @@
+{% extends "store/base.html" %}
+
+{% block title %}Your cart &mdash; Fieldstock{% endblock %}
+
+{% block content %}
+    <h1>Your cart</h1>
+
+    {% if cart %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                    <tr>
+                        <td>
+                            <a href="{{ item.product.get_absolute_url }}">{{ item.product.name }}</a>
+                        </td>
+                        <td class="mono">${{ item.price }}</td>
+                        <td class="mono">{{ item.quantity }}</td>
+                        <td class="mono">${{ item.total_price }}</td>
+                        <td>
+                            <form action="{% url 'store:cart_remove' item.product.id %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit" class="link-button remove-link">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <span>Total</span>
+            <span class="mono total-amount">${{ cart.get_total_price }}</span>
+        </div>
+
+        <a href="{% url 'store:checkout' %}" class="btn-primary checkout-link">Proceed to checkout</a>
+    {% else %}
+        <div class="empty-state">
+            <p>Your cart is empty.</p>
+            <a href="{% url 'store:product_list' %}" class="back-link">Browse the shelves &rarr;</a>
+        </div>
+    {% endif %}
+{% endblock %}

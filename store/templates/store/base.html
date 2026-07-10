@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fieldstock{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'store/css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap header-row">
+            <a href="{% url 'store:product_list' %}" class="brand">Fieldstock<span class="brand-dot">.</span></a>
+
+            <form class="search" action="{% url 'store:product_list' %}" method="get">
+                <input type="text" name="q" placeholder="Search the shelves&hellip;" value="{{ query|default:'' }}">
+                <button type="submit" aria-label="Search">&#8594;</button>
+            </form>
+
+            <nav class="nav-actions">
+                <a href="{% url 'store:cart_detail' %}" class="cart-link">
+                    Cart <span class="cart-count">{{ cart_item_count }}</span>
+                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'store:order_history' %}">Orders</a>
+                    <form action="{% url 'store:logout' %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Log out</button>
+                    </form>
+                    <span class="hello">Hi, {{ user.username }}</span>
+                {% else %}
+                    <a href="{% url 'store:login' %}">Log in</a>
+                    <a href="{% url 'store:register' %}" class="cta-link">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+        <div class="wrap category-row">
+            <a href="{% url 'store:product_list' %}" class="{% if not category %}active{% endif %}">All goods</a>
+            {% for c in categories %}
+                <a href="{% url 'store:product_list_by_category' c.slug %}" class="{% if category.slug == c.slug %}active{% endif %}">{{ c.name }}</a>
+            {% endfor %}
+        </div>
+    </header>
+
+    <main class="wrap main-content">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li class="message message-{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <span>Fieldstock &mdash; a small catalog, built with Django.</span>
+        </div>
+    </footer>
+    <script src="{% static 'store/js/script.js' %}"></script>
+</body>
+</html>

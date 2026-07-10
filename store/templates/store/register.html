@@ -1,0 +1,15 @@
+{% extends "store/base.html" %}
+
+{% block title %}Register &mdash; Fieldstock{% endblock %}
+
+{% block content %}
+    <div class="auth-panel">
+        <h1>Create an account</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary">Register</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a href="{% url 'store:login' %}">Log in</a></p>
+    </div>
+{% endblock %}

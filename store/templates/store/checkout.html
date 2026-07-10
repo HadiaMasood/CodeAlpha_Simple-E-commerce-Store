@@ -1,0 +1,31 @@
+{% extends "store/base.html" %}
+
+{% block title %}Checkout &mdash; Fieldstock{% endblock %}
+
+{% block content %}
+    <h1>Checkout</h1>
+
+    <div class="checkout-layout">
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary">Place order</button>
+        </form>
+
+        <aside class="order-summary">
+            <h2>Order summary</h2>
+            <ul>
+                {% for item in cart %}
+                    <li>
+                        <span>{{ item.quantity }} &times; {{ item.product.name }}</span>
+                        <span class="mono">${{ item.total_price }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <div class="summary-total">
+                <span>Total</span>
+                <span class="mono">${{ cart.get_total_price }}</span>
+            </div>
+        </aside>
+    </div>
+{% endblock %}
